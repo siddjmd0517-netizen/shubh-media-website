@@ -5,7 +5,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative bg-cream py-20 sm:py-28 lg:py-32"
+      className="relative bg-cream py-14 md:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         {/* Header Split */}

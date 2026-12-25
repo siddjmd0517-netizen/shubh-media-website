@@ -22,11 +22,21 @@ export interface PackageTier {
   name: string;
   tag: string;
   subtitle: string;
-  priceLabel: string;
+  priceAmount: string;
+  priceSuffix: string;
   featured?: boolean;
   idealFor: string;
   scopePoints: string[];
   ctaLabel: string;
+}
+
+export interface BuilderServiceOption {
+  id: string;
+  label: string;
+  shortDesc: string;
+  group: "Production" | "Growth" | "Strategy";
+  indicativePrice: number;
+  defaultIncludedIn: ("basic" | "growth" | "premium")[];
 }
 
 export const BRAND = {
@@ -62,6 +72,7 @@ export const BRAND = {
     { label: "Process", href: "#process" },
   ],
   marqueeItems: [
+    "Camera Shoot & Reels",
     "Video Editing",
     "Motion Graphics",
     "Graphic Designing",
@@ -70,6 +81,7 @@ export const BRAND = {
     "Meta Advertising",
     "Instagram Promotions",
     "Advertising Campaigns",
+    "SEO & Growth",
   ],
   aboutPillars: [
     {
@@ -100,13 +112,13 @@ export const BRAND = {
       number: "05",
       title: "Creative Production",
       description:
-        "From sharp vertical edits and 3D motion sequences to promotional flyers and showroom shoots, every asset is finished for impact.",
+        "From camera shoots, showroom tours, and 3D motion sequences to promotional flyers, every asset is finished for impact.",
     },
     {
       number: "06",
       title: "Business Growth",
       description:
-        "Creative direction aligned with lead generation, customer discovery, and measurable momentum across Meta and Instagram campaigns.",
+        "Creative direction aligned with lead generation, customer discovery, SEO, and measurable momentum across Meta and Instagram campaigns.",
     },
   ],
   services: [
@@ -116,11 +128,11 @@ export const BRAND = {
       title: "Video Editing",
       description:
         "Crisp vertical reels, brand stories, and promotional edits built with tight pacing, dynamic captions, clean color balance, and audio rhythm.",
-      highlights: ["Reels & Short-Form Edits", "Promotional Cuts", "Kinetic Subtitles & Audio"],
+      highlights: ["Reels & Short-Form Edits", "Camera Shoot Finishing", "Kinetic Subtitles & Audio"],
       visual: "./thumbnails/vasuraj-boutique-story.jpg",
       visualAlt: "Editorial fashion storytelling video editing preview",
       visualType: "video",
-      portfolioCategory: "Promotional Videos",
+      portfolioCategory: "Speaking Videos",
       inquiryTopic: "Video Editing",
     },
     {
@@ -159,7 +171,7 @@ export const BRAND = {
       visual: "./thumbnails/himalaya-sarees-editorial.jpg",
       visualAlt: "Fashion social media content reel preview",
       visualType: "video",
-      portfolioCategory: "Social Media Content",
+      portfolioCategory: "Model Shoots",
       inquiryTopic: "Social Media Management",
     },
     {
@@ -167,12 +179,12 @@ export const BRAND = {
       id: "digital-marketing",
       title: "Digital Marketing",
       description:
-        "Practical digital positioning that connects creative assets with the right audience segments to strengthen visibility and inquiries.",
-      highlights: ["Brand Funnel Direction", "Audience Positioning", "Creative Testing"],
+        "Practical digital positioning including SEO, funnels, and campaign planning that connect creative assets with real buyer inquiries.",
+      highlights: ["SEO & Visibility", "Brand Funnel Direction", "Creative Testing"],
       visual: "./thumbnails/rama-builds-showcase.jpg",
       visualAlt: "Real estate and construction digital marketing film preview",
       visualType: "video",
-      portfolioCategory: "Real Estate",
+      portfolioCategory: "Speaking Videos",
       inquiryTopic: "Digital Marketing",
     },
     {
@@ -182,10 +194,10 @@ export const BRAND = {
       description:
         "Targeted Meta ad campaigns pairing scroll-stopping video creatives with disciplined audience targeting and direct lead capture.",
       highlights: ["Lead Generation Ads", "Creative Hooks & Variations", "Campaign Optimization"],
-      visual: "./thumbnails/agariya-tours-char-dham.jpg",
-      visualAlt: "Travel Meta advertising campaign video preview",
+      visual: "./thumbnails/trabilly-char-dham-yatra.jpg",
+      visualAlt: "Trabilly Char Dham Yatra campaign preview",
       visualType: "video",
-      portfolioCategory: "Advertising Campaigns",
+      portfolioCategory: "Featured Campaigns",
       inquiryTopic: "Meta Advertising",
     },
     {
@@ -195,10 +207,10 @@ export const BRAND = {
       description:
         "Focused Instagram reel boosts and promotional creative suites designed to put local businesses, stores, and offers in front of buyers.",
       highlights: ["High-Retention Ad Reels", "Offer & Launch Creatives", "Local Reach Strategy"],
-      visual: "./thumbnails/daily-outfit-flyer.jpg",
-      visualAlt: "Daily outfit promotional flyer design for Instagram",
-      visualType: "graphic",
-      portfolioCategory: "Graphic Design",
+      visual: "./thumbnails/zs-designer-store-tour.jpg",
+      visualAlt: "ZS Designer Studio showroom tour reel preview",
+      visualType: "video",
+      portfolioCategory: "Store Showcases",
       inquiryTopic: "Instagram Promotions",
     },
     {
@@ -211,7 +223,7 @@ export const BRAND = {
       visual: "./thumbnails/agariya-weddings-triyuginarayan.jpg",
       visualAlt: "Destination wedding advertising campaign video preview",
       visualType: "video",
-      portfolioCategory: "Promotional Videos",
+      portfolioCategory: "Featured Campaigns",
       inquiryTopic: "Advertising Campaigns",
     },
   ] satisfies ServiceItem[],
@@ -219,55 +231,141 @@ export const BRAND = {
     {
       id: "basic",
       name: "Basic Package",
-      tag: "Foundation",
+      tag: "Starter Production",
       subtitle:
-        "A focused starting tier for businesses building consistent, polished social media visuals.",
-      priceLabel: "Custom Quote",
-      idealFor: "Local businesses, creators, and emerging brands",
+        "Professional camera shoot, crisp reels editing, and essential brand graphics to build a consistent presence.",
+      priceAmount: "₹25,000",
+      priceSuffix: "/ month",
+      idealFor: "Local businesses, boutiques, creators & emerging brands",
       scopePoints: [
-        "Core short-form video editing & reel finishing",
-        "Clean graphic design support for key posts & offers",
-        "Consistent brand styling aligned to your identity",
-        "Clear revision round before final web-ready delivery",
+        "Professional camera shoot (reels & product/store footage)",
+        "Video editing with smooth pacing, captions & color polish",
+        "Essential graphic design creatives for posts & stories",
+        "Brand-aligned visual consistency & social media basics",
+        "Structured review round with crisp web-ready exports",
       ],
-      ctaLabel: "Get a Custom Quote",
+      ctaLabel: "Choose Basic — ₹25K",
     },
     {
-      id: "standard",
-      name: "Standard Package",
-      tag: "Most Requested",
+      id: "growth",
+      name: "Growth Package",
+      tag: "Most Popular",
       subtitle:
-        "A balanced creative and marketing setup built for active brands ready to scale visibility and inquiries.",
-      priceLabel: "Custom Quote",
+        "Everything in Basic plus performance-driven Meta Ads, lead generation, and active campaign execution.",
+      priceAmount: "₹60,000",
+      priceSuffix: "/ month",
       featured: true,
-      idealFor: "Growing retail stores, travel, real estate & D2C brands",
+      idealFor: "Growing retail stores, travel, real estate & service brands",
       scopePoints: [
-        "Structured reel editing & motion graphics integration",
-        "Promotional graphic creatives & campaign posters",
-        "Social media content planning & feed direction",
-        "Meta Ads & Instagram promotion campaign setup",
-        "Ongoing refinement based on audience engagement",
+        "Everything included in the ₹25,000 Basic Package",
+        "Meta Ads & Instagram promotions setup and management",
+        "Lead generation funnels & local/national audience targeting",
+        "Dedicated advertising campaigns & creative hook testing",
+        "Social media management & ongoing performance tuning",
       ],
-      ctaLabel: "Get a Custom Quote",
+      ctaLabel: "Choose Growth — ₹60K",
     },
     {
-      id: "custom",
-      name: "Custom Package",
-      tag: "Tailored Scope",
+      id: "premium",
+      name: "Premium Package",
+      tag: "Full-Scale Growth",
       subtitle:
-        "Built from the ground up for flagship launches, multi-property campaigns, and full creative retainers.",
-      priceLabel: "Tailored Quote",
-      idealFor: "Brands seeking dedicated production & full campaigns",
+        "End-to-end digital domination combining flagship creative production, 3D motion, paid ads, and SEO.",
+      priceAmount: "₹1,00,000",
+      priceSuffix: "/ month",
+      idealFor: "Established brands & ambitious launches scaling fast",
       scopePoints: [
-        "Dedicated creative direction & script planning",
-        "High-craft 3D motion reels & flagship brand films",
-        "Multi-format advertising campaign deliverables",
-        "Full-funnel Meta advertising & growth optimization",
-        "Flexible monthly volume and priority turnaround",
+        "Everything included in the ₹60,000 Growth Package",
+        "SEO (Search Engine Optimization) & organic visibility strategy",
+        "Complete digital marketing & multi-channel campaign planning",
+        "High-craft motion graphics, 3D brand reels & logo reveals",
+        "Priority turnaround, full-funnel reporting & growth scaling",
       ],
-      ctaLabel: "Get a Custom Quote",
+      ctaLabel: "Choose Premium — ₹1L",
     },
   ] satisfies PackageTier[],
+  builderServices: [
+    {
+      id: "camera-shoot",
+      label: "Camera Shoot & Reels Production",
+      shortDesc: "On-site camera shoot, lighting & raw reels capture",
+      group: "Production",
+      indicativePrice: 12000,
+      defaultIncludedIn: ["basic", "growth", "premium"],
+    },
+    {
+      id: "video-editing",
+      label: "Video Editing",
+      shortDesc: "Reels, talking-head edits, captions, sound & grading",
+      group: "Production",
+      indicativePrice: 8000,
+      defaultIncludedIn: ["basic", "growth", "premium"],
+    },
+    {
+      id: "graphic-design",
+      label: "Graphic Designing",
+      shortDesc: "Flyers, menus, event posters & social media creatives",
+      group: "Production",
+      indicativePrice: 5000,
+      defaultIncludedIn: ["basic", "growth", "premium"],
+    },
+    {
+      id: "motion-graphics",
+      label: "Motion Graphics & 3D Reels",
+      shortDesc: "Animated typography, 3D brand films & logo reveals",
+      group: "Production",
+      indicativePrice: 15000,
+      defaultIncludedIn: ["premium"],
+    },
+    {
+      id: "social-media",
+      label: "Social Media Management",
+      shortDesc: "Content calendar, grid styling & consistent publishing",
+      group: "Growth",
+      indicativePrice: 10000,
+      defaultIncludedIn: ["growth", "premium"],
+    },
+    {
+      id: "meta-ads",
+      label: "Meta Advertising & Lead Gen",
+      shortDesc: "Paid Meta Ads, audience targeting & lead funnels",
+      group: "Growth",
+      indicativePrice: 12000,
+      defaultIncludedIn: ["growth", "premium"],
+    },
+    {
+      id: "instagram-promo",
+      label: "Instagram Promotions",
+      shortDesc: "Focused reel boosts & local offer promotions",
+      group: "Growth",
+      indicativePrice: 6000,
+      defaultIncludedIn: ["growth", "premium"],
+    },
+    {
+      id: "ad-campaigns",
+      label: "Advertising Campaigns",
+      shortDesc: "Concept, scripting & multi-asset launch execution",
+      group: "Strategy",
+      indicativePrice: 7000,
+      defaultIncludedIn: ["growth", "premium"],
+    },
+    {
+      id: "digital-marketing",
+      label: "Digital Marketing Strategy",
+      shortDesc: "Full-funnel planning, positioning & creative testing",
+      group: "Strategy",
+      indicativePrice: 10000,
+      defaultIncludedIn: ["premium"],
+    },
+    {
+      id: "seo",
+      label: "SEO & Organic Growth",
+      shortDesc: "Search optimization, local SEO & visibility scaling",
+      group: "Strategy",
+      indicativePrice: 15000,
+      defaultIncludedIn: ["premium"],
+    },
+  ] satisfies BuilderServiceOption[],
   process: [
     {
       step: "01",
@@ -279,13 +377,13 @@ export const BRAND = {
       step: "02",
       title: "Strategy & Planning",
       description:
-        "We map out content angles, formats, visual references, and campaign structure before production begins.",
+        "We map out content angles, shoot plans, formats, and campaign structure before production begins.",
     },
     {
       step: "03",
       title: "Creative Production",
       description:
-        "Our team edits, animates, and designs each asset with careful pacing, typography, sound balance, and brand polish.",
+        "Our team shoots, edits, animates, and designs each asset with careful pacing, typography, sound balance, and brand polish.",
     },
     {
       step: "04",
@@ -303,7 +401,7 @@ export const BRAND = {
       step: "06",
       title: "Growth & Optimization",
       description:
-        "For active marketing campaigns, we refine creative angles and distribution to sustain reach and lead quality.",
+        "For active marketing campaigns, we refine creative angles, ads, and SEO to sustain reach and lead quality.",
     },
   ] satisfies ProcessStep[],
 } as const;

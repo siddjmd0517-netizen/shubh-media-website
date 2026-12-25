@@ -8,19 +8,29 @@ interface HeroProps {
 }
 
 export function Hero({ onSelectItem }: HeroProps) {
-  const reelOne = PORTFOLIO_ITEMS.find((p) => p.id === "vasuraj-3d-motion-reel")!;
-  const reelTwo = PORTFOLIO_ITEMS.find((p) => p.id === "rama-builds-showcase")!;
-  const reelThree = PORTFOLIO_ITEMS.find((p) => p.id === "himalaya-sarees-editorial")!;
-  const posterOne = PORTFOLIO_ITEMS.find((p) => p.id === "iced-coffee-flyer")!;
+  const featuredTop = PORTFOLIO_ITEMS.find(
+    (p) => p.id === "agariya-weddings-triyuginarayan"
+  )!;
+  const trabilly = PORTFOLIO_ITEMS.find(
+    (p) => p.id === "trabilly-char-dham-yatra"
+  )!;
+  const motionReel = PORTFOLIO_ITEMS.find(
+    (p) => p.id === "vasuraj-3d-motion-reel"
+  )!;
+  const modelReel = PORTFOLIO_ITEMS.find(
+    (p) => p.id === "zs-designer-model-shoot"
+  )!;
+
+  const mobileStripItems = [featuredTop, trabilly, motionReel, modelReel];
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-cream pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-24"
+      className="relative overflow-hidden bg-cream pt-20 pb-8 md:pt-36 md:pb-24 lg:pt-40"
     >
-      {/* Subtle architectural grid lines */}
+      {/* Subtle architectural grid lines (desktop) */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.38]"
+        className="pointer-events-none absolute inset-0 hidden opacity-[0.38] md:block"
         aria-hidden="true"
         style={{
           backgroundImage:
@@ -29,8 +39,116 @@ export function Hero({ onSelectItem }: HeroProps) {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+      {/* ========== DEDICATED MOBILE APP-LIKE HERO (< md) ========== */}
+      <div className="md:hidden">
+        <div className="px-4 pt-2">
+          <div className="inline-flex items-center gap-2 rounded-full border border-ink/12 bg-white/85 px-3 py-1.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
+            <span className="text-[9.5px] font-semibold tracking-[0.14em] text-ink/80 uppercase whitespace-nowrap">
+              {BRAND.tagline}
+            </span>
+          </div>
+
+          <h1 className="mt-4 font-display text-[2.4rem] leading-[1.01] font-semibold tracking-[-0.04em] text-ink">
+            Creative Ideas.{" "}
+            <span className="font-serif-editorial font-normal italic">
+              Powerful Stories.
+            </span>{" "}
+            Real Impact.
+          </h1>
+
+          <p className="mt-3 text-[14.5px] leading-[1.58] text-ink/70">
+            Reels, motion graphics, camera shoots, Meta Ads &amp; SEO — built for
+            brands ready to grow.
+          </p>
+
+          <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <a
+              href="#packages"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-3.5 text-[13px] font-semibold text-cream"
+            >
+              <span>See Plans</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#portfolio"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/18 bg-white/85 px-4 py-3.5 text-[13px] font-semibold text-ink"
+            >
+              <span>Watch Work</span>
+              <ArrowDownRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {/* Quick Trust Stats Pill Strip */}
+          <div className="mt-5 grid grid-cols-3 divide-x divide-ink/10 rounded-[18px] border border-ink/10 bg-white/80 py-3 text-center">
+            <div>
+              <p className="font-display text-[17px] font-bold text-ink">16</p>
+              <p className="text-[10.5px] font-medium text-muted">Video Reels</p>
+            </div>
+            <div>
+              <p className="font-display text-[17px] font-bold text-ink">04</p>
+              <p className="text-[10.5px] font-medium text-muted">Flyers</p>
+            </div>
+            <div>
+              <p className="font-display text-[17px] font-bold text-ink">₹25K+</p>
+              <p className="text-[10.5px] font-medium text-muted">Monthly Plans</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Immediate Swipeable Featured Reels Strip */}
+        <div className="mt-6">
+          <div className="mb-2.5 flex items-center justify-between px-4">
+            <span className="text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
+              Featured Reels
+            </span>
+            <a
+              href="#portfolio"
+              className="text-[11.5px] font-semibold text-ink underline decoration-ink/30 underline-offset-4"
+            >
+              View all 20
+            </a>
+          </div>
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
+            {mobileStripItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectItem(item)}
+                className="group relative w-[64vw] max-w-[250px] shrink-0 snap-start overflow-hidden rounded-[22px] bg-stone text-left aspect-[9/13] shadow-[0_14px_32px_-20px_rgba(17,17,16,0.45)] cursor-pointer"
+                aria-label={`Play ${item.title}`}
+              >
+                <img
+                  src={item.thumbnailUrl}
+                  alt={item.title}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/78 via-black/15 to-transparent" />
+                <div className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.12em] text-white uppercase backdrop-blur-md">
+                  {item.category}
+                </div>
+                <div className="absolute right-3 bottom-3 left-3 flex items-end justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-medium text-white/75">
+                      {item.durationLabel}
+                    </p>
+                    <p className="truncate font-display text-[13.5px] font-semibold text-white">
+                      {item.title.split(" — ")[0]}
+                    </p>
+                  </div>
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ink">
+                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ========== DESKTOP EDITORIAL HERO (md+) ========== */}
+      <div className="relative mx-auto hidden max-w-[1380px] px-8 md:block lg:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7">
             <motion.div
@@ -40,7 +158,7 @@ export function Hero({ onSelectItem }: HeroProps) {
               className="mb-8 inline-flex items-center gap-3 rounded-full border border-ink/12 bg-white/75 px-4 py-2 backdrop-blur-sm"
             >
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
-              <span className="text-[9.5px] font-medium tracking-[0.12em] text-ink/80 uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
+              <span className="text-[11px] font-medium tracking-[0.2em] text-ink/80 uppercase whitespace-nowrap">
                 {BRAND.name} &nbsp;·&nbsp; {BRAND.tagline}
               </span>
             </motion.div>
@@ -49,7 +167,7 @@ export function Hero({ onSelectItem }: HeroProps) {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[clamp(2.85rem,6vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-ink"
+              className="font-display text-[clamp(2.85rem,5.8vw,5.3rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-ink"
             >
               Creative Ideas.
               <br />
@@ -64,7 +182,7 @@ export function Hero({ onSelectItem }: HeroProps) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-[540px] text-[17px] leading-[1.65] text-ink/70 sm:text-[18.5px]"
+              className="mt-7 max-w-[540px] text-[18px] leading-[1.65] text-ink/70"
             >
               {BRAND.supporting}
             </motion.p>
@@ -99,63 +217,63 @@ export function Hero({ onSelectItem }: HeroProps) {
               className="mt-14 grid max-w-[560px] grid-cols-3 gap-6 border-t border-ink/12 pt-7"
             >
               <div>
-                <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-                  08
+                <p className="font-display text-[28px] font-semibold tracking-[-0.03em] text-ink">
+                  16
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Creative &amp; marketing disciplines
+                  Curated client video productions
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-                  10
+                <p className="font-display text-[28px] font-semibold tracking-[-0.03em] text-ink">
+                  04
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Curated videos &amp; design works
+                  Graphic design flyers &amp; posters
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-                  06
+                <p className="font-display text-[28px] font-semibold tracking-[-0.03em] text-ink">
+                  ₹25K+
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Structured production stages
+                  Monthly creative &amp; growth plans
                 </p>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Curated Showcase Collage (Real Portfolio Works, Zero Autoplay) */}
+          {/* Right Curated Showcase Collage (Triyuginarayan + Trabilly + Motion + Model) */}
           <div className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-2 gap-3.5 sm:gap-4"
+              className="grid grid-cols-2 gap-4"
             >
-              {/* Tall primary motion reel */}
+              {/* Triyuginarayan Top Featured */}
               <button
                 type="button"
-                onClick={() => onSelectItem(reelOne)}
+                onClick={() => onSelectItem(featuredTop)}
                 className="group relative overflow-hidden rounded-[22px] bg-stone text-left shadow-[0_20px_50px_-28px_rgba(17,17,16,0.35)] aspect-[9/14] cursor-pointer"
-                aria-label={`Play ${reelOne.title}`}
+                aria-label={`Play ${featuredTop.title}`}
               >
                 <img
-                  src={reelOne.thumbnailUrl}
-                  alt={reelOne.title}
+                  src={featuredTop.thumbnailUrl}
+                  alt={featuredTop.title}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute top-3.5 left-3.5 rounded-full bg-black/45 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-md">
-                  Motion
+                <div className="absolute top-3.5 left-3.5 rounded-full bg-black/50 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-md">
+                  Featured
                 </div>
                 <div className="absolute right-3.5 bottom-3.5 left-3.5 flex items-end justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-medium text-white/75">
-                      {reelOne.durationLabel} · Reel
+                      {featuredTop.durationLabel} · Reel
                     </p>
                     <p className="mt-0.5 font-display text-[14px] leading-tight font-medium text-white">
-                      3D Brand Film
+                      Triyuginarayan
                     </p>
                   </div>
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-105">
@@ -165,25 +283,25 @@ export function Hero({ onSelectItem }: HeroProps) {
               </button>
 
               {/* Stacked column */}
-              <div className="flex flex-col gap-3.5 sm:gap-4 pt-6 sm:pt-8">
+              <div className="flex flex-col gap-4 pt-8">
                 <button
                   type="button"
-                  onClick={() => onSelectItem(reelTwo)}
+                  onClick={() => onSelectItem(trabilly)}
                   className="group relative overflow-hidden rounded-[22px] bg-stone text-left shadow-[0_20px_50px_-28px_rgba(17,17,16,0.35)] aspect-[4/5] cursor-pointer"
-                  aria-label={`Play ${reelTwo.title}`}
+                  aria-label={`Play ${trabilly.title}`}
                 >
                   <img
-                    src={reelTwo.thumbnailUrl}
-                    alt={reelTwo.title}
+                    src={trabilly.thumbnailUrl}
+                    alt={trabilly.title}
                     className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <div className="absolute top-3 left-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-md">
-                    Real Estate
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-md">
+                    Char Dham
                   </div>
                   <div className="absolute right-3 bottom-3 left-3 flex items-end justify-between gap-2">
                     <p className="font-display text-[13px] leading-tight font-medium text-white">
-                      Site Showcase
+                      Trabilly Yatra
                     </p>
                     <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-105">
                       <Play className="ml-0.5 h-3 w-3 fill-current" />
@@ -193,45 +311,47 @@ export function Hero({ onSelectItem }: HeroProps) {
 
                 <button
                   type="button"
-                  onClick={() => onSelectItem(posterOne)}
+                  onClick={() => onSelectItem(motionReel)}
                   className="group relative overflow-hidden rounded-[22px] bg-stone text-left shadow-[0_20px_50px_-28px_rgba(17,17,16,0.28)] aspect-[4/3.6] cursor-pointer"
-                  aria-label={`View ${posterOne.title}`}
+                  aria-label={`Play ${motionReel.title}`}
                 >
                   <img
-                    src={posterOne.thumbnailUrl}
-                    alt={posterOne.title}
+                    src={motionReel.thumbnailUrl}
+                    alt={motionReel.title}
                     className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-transparent to-transparent" />
                   <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between">
                     <p className="font-display text-[13px] font-medium text-white">
-                      Graphic Design
+                      3D Motion Reel
                     </p>
-                    <span className="text-[11px] font-medium text-white/80">View</span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-ink">
+                      <Play className="ml-0.5 h-3 w-3 fill-current" />
+                    </span>
                   </div>
                 </button>
               </div>
 
-              {/* Subtle bottom horizontal preview link */}
+              {/* Bottom horizontal preview link */}
               <button
                 type="button"
-                onClick={() => onSelectItem(reelThree)}
+                onClick={() => onSelectItem(modelReel)}
                 className="col-span-2 group flex items-center justify-between rounded-[18px] border border-ink/10 bg-white/80 px-4 py-3 text-left backdrop-blur-sm transition-all duration-200 hover:border-ink/25 hover:bg-white cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[12px] bg-stone">
                     <img
-                      src={reelThree.thumbnailUrl}
-                      alt={reelThree.title}
+                      src={modelReel.thumbnailUrl}
+                      alt={modelReel.title}
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
                   <div>
                     <p className="text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
-                      Featured Reel · {reelThree.durationLabel}
+                      Model Shoot · {modelReel.durationLabel}
                     </p>
                     <p className="mt-0.5 font-display text-[14px] font-medium text-ink">
-                      {reelThree.title}
+                      {modelReel.title}
                     </p>
                   </div>
                 </div>
@@ -245,15 +365,15 @@ export function Hero({ onSelectItem }: HeroProps) {
       </div>
 
       {/* Discipline Marquee Strip */}
-      <div className="mt-16 border-y border-ink/10 bg-stone/60 py-4 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-10">
+      <div className="mt-8 border-y border-ink/10 bg-stone/60 py-3.5 overflow-hidden md:mt-16 md:py-4">
+        <div className="animate-marquee flex items-center gap-8 md:gap-10">
           {[...BRAND.marqueeItems, ...BRAND.marqueeItems, ...BRAND.marqueeItems].map(
             (item, idx) => (
               <div
                 key={`${item}-${idx}`}
-                className="flex shrink-0 items-center gap-10"
+                className="flex shrink-0 items-center gap-8 md:gap-10"
               >
-                <span className="font-display text-[13px] font-medium tracking-[0.16em] text-ink/75 uppercase">
+                <span className="font-display text-[11.5px] font-medium tracking-[0.16em] text-ink/75 uppercase md:text-[13px]">
                   {item}
                 </span>
                 <span className="h-1 w-1 rounded-full bg-ink/30" aria-hidden="true" />

@@ -1,42 +1,44 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { BRAND } from "../data/brand";
+import { CustomPackageBuilder } from "./CustomPackageBuilder";
 
 export function Packages() {
   return (
     <section
       id="packages"
-      className="relative border-t border-ink/10 bg-stone/55 py-20 sm:py-28 lg:py-32"
+      className="relative border-t border-ink/10 bg-stone/55 py-14 md:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-[620px]">
+      <div className="mx-auto max-w-[1380px] md:px-8 lg:px-12">
+        <div className="flex flex-col justify-between gap-4 px-4 md:flex-row md:items-end md:px-0">
+          <div className="max-w-[640px]">
             <p className="text-[11px] font-semibold tracking-[0.22em] text-muted uppercase">
               Packages &amp; Pricing
             </p>
-            <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.3rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-ink">
-              Flexible scopes tailored to{" "}
+            <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.05] font-semibold tracking-[-0.035em] text-ink md:mt-4 md:text-[clamp(2rem,4vw,3.3rem)]">
+              Transparent plans — or build{" "}
               <span className="font-serif-editorial font-normal italic">
-                your brand stage.
+                your own.
               </span>
             </h2>
           </div>
-          <p className="max-w-[400px] text-[15px] leading-[1.65] text-ink/68">
-            Every business has a different volume of content, editing complexity,
-            and campaign goal. Reach out for a transparent, custom quote built
-            around your exact deliverables.
+          <p className="max-w-[410px] text-[14px] leading-[1.6] text-ink/68 md:text-[15px]">
+            Start with our ₹25K camera shoot &amp; reels tier, scale with ₹60K Meta
+            Ads &amp; campaigns, dominate at ₹1L with SEO — or customize your own
+            package below.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        {/* 3 Tiers: Horizontal swipe cards on mobile, 3-col grid on desktop */}
+        <div className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 md:mt-14 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {BRAND.packages.map((pkg, idx) => (
             <motion.div
               key={pkg.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`flex flex-col justify-between rounded-[28px] border p-8 transition-transform duration-300 hover:-translate-y-1 sm:p-9 ${
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className={`flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-[26px] border p-6 transition-transform duration-300 sm:p-8 md:w-auto md:max-w-none md:rounded-[28px] md:hover:-translate-y-1 lg:p-9 ${
                 pkg.featured
                   ? "border-ink bg-ink text-cream shadow-[0_28px_65px_-30px_rgba(17,17,16,0.45)]"
                   : "border-ink/12 bg-white text-ink shadow-[0_18px_45px_-34px_rgba(17,17,16,0.22)]"
@@ -45,7 +47,7 @@ export function Packages() {
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className={`rounded-full px-3.5 py-1 text-[11px] font-medium tracking-[0.14em] uppercase ${
+                    className={`rounded-full px-3 py-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase ${
                       pkg.featured
                         ? "bg-white/14 text-cream"
                         : "bg-stone text-ink/75"
@@ -53,29 +55,45 @@ export function Packages() {
                   >
                     {pkg.tag}
                   </span>
+                  <span
+                    className={`text-[11px] font-medium md:hidden ${
+                      pkg.featured ? "text-cream/55" : "text-muted"
+                    }`}
+                  >
+                    0{idx + 1} / 03
+                  </span>
                 </div>
 
-                <h3 className="mt-6 font-display text-[28px] font-semibold tracking-[-0.03em]">
+                <h3 className="mt-5 font-display text-[25px] font-semibold tracking-[-0.03em] md:mt-6 md:text-[28px]">
                   {pkg.name}
                 </h3>
                 <p
-                  className={`mt-2.5 text-[14.5px] leading-[1.6] ${
-                    pkg.featured ? "text-cream/72" : "text-ink/68"
+                  className={`mt-2 text-[14px] leading-[1.58] md:text-[14.5px] ${
+                    pkg.featured ? "text-cream/74" : "text-ink/68"
                   }`}
                 >
                   {pkg.subtitle}
                 </p>
 
                 <div
-                  className={`mt-7 border-y py-5 ${
+                  className={`mt-6 border-y py-5 ${
                     pkg.featured ? "border-white/14" : "border-ink/10"
                   }`}
                 >
-                  <p className="font-display text-[24px] font-semibold tracking-[-0.025em]">
-                    {pkg.priceLabel}
-                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-[34px] leading-none font-semibold tracking-[-0.035em] tabular-nums md:text-[38px]">
+                      {pkg.priceAmount}
+                    </span>
+                    <span
+                      className={`text-[13px] font-medium ${
+                        pkg.featured ? "text-cream/65" : "text-muted"
+                      }`}
+                    >
+                      {pkg.priceSuffix}
+                    </span>
+                  </div>
                   <p
-                    className={`mt-1 text-[12.5px] ${
+                    className={`mt-2 text-[12px] ${
                       pkg.featured ? "text-cream/65" : "text-muted"
                     }`}
                   >
@@ -83,12 +101,12 @@ export function Packages() {
                   </p>
                 </div>
 
-                <ul className="mt-7 space-y-3.5">
+                <ul className="mt-6 space-y-3">
                   {pkg.scopePoints.map((point) => (
                     <li
                       key={point}
-                      className={`flex items-start gap-3 text-[14px] leading-[1.55] ${
-                        pkg.featured ? "text-cream/85" : "text-ink/78"
+                      className={`flex items-start gap-2.5 text-[13.5px] leading-[1.52] md:text-[14px] ${
+                        pkg.featured ? "text-cream/86" : "text-ink/78"
                       }`}
                     >
                       <Check
@@ -102,14 +120,14 @@ export function Packages() {
                 </ul>
               </div>
 
-              <div className="mt-9">
+              <div className="mt-8">
                 <a
                   href={BRAND.phone.whatsappHref(
-                    `Hello Shubh Media, I would like to get a custom quote for the ${pkg.name}.`
+                    `Hello Shubh Media, I'm interested in the ${pkg.name} (${pkg.priceAmount} ${pkg.priceSuffix}). Please share the next steps.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-[14px] font-medium transition-all duration-200 ${
+                  className={`group flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[13.5px] font-semibold transition-all duration-200 md:py-4 md:text-[14px] ${
                     pkg.featured
                       ? "bg-cream text-ink hover:bg-white"
                       : "bg-ink text-cream hover:bg-ink-soft"
@@ -123,8 +141,13 @@ export function Packages() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-[13px] text-muted">
-          Pricing is finalized after understanding your deliverables, shoot requirements, and campaign objectives — no hidden fees or guesswork.
+        {/* Interactive Custom Package Builder */}
+        <div className="px-4 md:px-0">
+          <CustomPackageBuilder />
+        </div>
+
+        <p className="mt-6 px-4 text-center text-[12.5px] text-muted md:mt-8 md:px-0 md:text-[13px]">
+          Ad spend (Meta Ads budget) is billed separately directly to your ad account. Final custom quotes are confirmed after understanding your exact deliverables.
         </p>
       </div>
     </section>

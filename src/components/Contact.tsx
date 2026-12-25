@@ -24,7 +24,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-obsidian py-20 text-cream sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-obsidian py-14 text-cream md:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">

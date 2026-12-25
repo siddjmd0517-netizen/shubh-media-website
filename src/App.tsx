@@ -9,6 +9,7 @@ import { Process } from "./components/Process";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { MediaLightbox } from "./components/MediaLightbox";
+import { MobileBottomNav } from "./components/MobileBottomNav";
 import { PortfolioCategory, PortfolioItem } from "./data/portfolio";
 
 export function App() {
@@ -41,6 +42,7 @@ export function App() {
         <Contact />
       </main>
       <Footer />
+      <MobileBottomNav />
 
       <MediaLightbox
         item={selectedItem}

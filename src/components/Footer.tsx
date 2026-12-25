@@ -2,7 +2,7 @@ import { BRAND } from "../data/brand";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-obsidian py-10 text-cream">
+    <footer className="border-t border-white/10 bg-obsidian pt-10 pb-28 text-cream md:py-10">
       <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <a
           href="#home"

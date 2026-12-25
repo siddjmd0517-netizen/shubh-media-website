@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #f6f4ef;
+  --color-stone: #ece9e1;
+  --color-stone-deep: #e1ddd3;
+  --color-ink: #111110;
+  --color-ink-soft: #2e2e2b;
+  --color-muted: #66645e;
+  --color-obsidian: #0f0f0e;
+  --color-surface-dark: #191917;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "General Sans", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --bg-alt: #ece9e1;
+  --ink: #111110;
+  --muted: #66645e;
+  --hairline: rgba(17, 17, 16, 0.11);
+  --hairline-dark: rgba(246, 244, 239, 0.14);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: #111110;
+  color: #f6f4ef;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle horizontal marquee for disciplines strip */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ece9e1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 16, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 16, 0.5);
+}
+
+/* Custom focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #111110;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}

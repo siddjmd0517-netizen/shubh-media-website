@@ -1,0 +1,9 @@
+# Originals kept locally — do not commit raw 4K masters
+_originals/
+_analysis/
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*

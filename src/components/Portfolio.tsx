@@ -226,81 +226,65 @@ export function Portfolio({
           })}
         </div>
 
-        {/* ALL PROJECTS: Grouped in Exact Requested Sequence! */}
+        {/* ALL PROJECTS: Mobile keeps grouped snap shelves; Desktop restores clean v1 3-col compact grid in exact 01→20 order! */}
         {activeCategory === "All Projects" ? (
-          <div className="mt-10 space-y-12 md:mt-14 md:space-y-20">
-            {PORTFOLIO_SECTION_ORDER.map((sectionCat, sectionIdx) => {
-              const items = PORTFOLIO_ITEMS.filter(
-                (i) => i.category === sectionCat
-              );
-              if (items.length === 0) return null;
-              return (
-                <motion.div
-                  key={sectionCat}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.45 }}
-                >
-                  {/* Category Header */}
-                  <div className="mb-4 flex items-end justify-between gap-4 px-4 md:mb-7 md:border-b md:border-ink/10 md:px-0 md:pb-4">
-                    <div>
-                      <p className="text-[10.5px] font-semibold tracking-[0.2em] text-muted uppercase">
-                        0{sectionIdx + 1} · {items.length}{" "}
-                        {items.length === 1 ? "Project" : "Projects"}
-                      </p>
-                      <h3 className="mt-1 font-display text-[22px] font-semibold tracking-[-0.025em] text-ink md:text-[28px]">
-                        {sectionCat}
-                      </h3>
-                      <p className="mt-1 hidden max-w-[540px] text-[14px] text-ink/65 md:block">
-                        {CATEGORY_DESCRIPTIONS[sectionCat]}
-                      </p>
+          <>
+            {/* Mobile App-Like Grouped Horizontal Shelves (< md) */}
+            <div className="mt-10 space-y-11 md:hidden">
+              {PORTFOLIO_SECTION_ORDER.map((sectionCat, sectionIdx) => {
+                const items = PORTFOLIO_ITEMS.filter(
+                  (i) => i.category === sectionCat
+                );
+                if (items.length === 0) return null;
+                return (
+                  <div key={sectionCat}>
+                    <div className="mb-3.5 flex items-end justify-between gap-4 px-4">
+                      <div>
+                        <p className="text-[10.5px] font-semibold tracking-[0.2em] text-muted uppercase">
+                          0{sectionIdx + 1} · {items.length}{" "}
+                          {items.length === 1 ? "Project" : "Projects"}
+                        </p>
+                        <h3 className="mt-1 font-display text-[21px] font-semibold tracking-[-0.025em] text-ink">
+                          {sectionCat}
+                        </h3>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onCategoryChange(sectionCat)}
+                        className="shrink-0 text-[12px] font-semibold text-ink underline decoration-ink/30 underline-offset-4 cursor-pointer"
+                      >
+                        Filter
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onCategoryChange(sectionCat)}
-                      className="shrink-0 text-[12px] font-semibold text-ink underline decoration-ink/30 underline-offset-4 cursor-pointer md:text-[13px]"
-                    >
-                      Filter
-                    </button>
+                    <div className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2">
+                      {items.map((item) => (
+                        <PortfolioCard
+                          key={item.id}
+                          item={item}
+                          onSelectItem={onSelectItem}
+                          compact
+                        />
+                      ))}
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  {/* Mobile: App-like Horizontal Snap Shelf */}
-                  <div className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 md:hidden">
-                    {items.map((item) => (
-                      <PortfolioCard
-                        key={item.id}
-                        item={item}
-                        onSelectItem={onSelectItem}
-                        compact
-                      />
-                    ))}
-                  </div>
-
-                  {/* Desktop: Balanced Editorial Grid */}
-                  <div
-                    className={`hidden gap-7 md:grid ${
-                      items.length === 1
-                        ? "md:grid-cols-2 lg:grid-cols-2 lg:max-w-[820px]"
-                        : items.length === 2
-                          ? "md:grid-cols-2 lg:grid-cols-2"
-                          : items.length === 4
-                            ? "md:grid-cols-2 lg:grid-cols-4"
-                            : "md:grid-cols-2 lg:grid-cols-3"
-                    }`}
-                  >
-                    {items.map((item) => (
-                      <PortfolioCard
-                        key={item.id}
-                        item={item}
-                        onSelectItem={onSelectItem}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+            {/* Desktop Clean Uniform Compact Grid (md+ — matches v1 proportions in exact 01→20 sequence!) */}
+            <motion.div
+              layout
+              className="mt-12 hidden gap-7 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            >
+              {PORTFOLIO_ITEMS.map((item) => (
+                <PortfolioCard
+                  key={item.id}
+                  item={item}
+                  onSelectItem={onSelectItem}
+                />
+              ))}
+            </motion.div>
+          </>
         ) : (
           /* Filtered Single Category View */
           <div className="mt-8 px-4 md:mt-12 md:px-0">
@@ -321,7 +305,7 @@ export function Portfolio({
                 Show all
               </button>
             </div>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-7">
               {filteredItems.map((item) => (
                 <PortfolioCard
                   key={item.id}

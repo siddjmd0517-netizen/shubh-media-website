@@ -82,12 +82,12 @@ export function Hero({ onSelectItem }: HeroProps) {
           {/* Quick Trust Stats Pill Strip */}
           <div className="mt-5 grid grid-cols-3 divide-x divide-ink/10 rounded-[18px] border border-ink/10 bg-white/80 py-3 text-center">
             <div>
-              <p className="font-display text-[17px] font-bold text-ink">16</p>
-              <p className="text-[10.5px] font-medium text-muted">Video Reels</p>
+              <p className="font-display text-[17px] font-bold text-ink">50+</p>
+              <p className="text-[10.5px] font-medium text-muted">Clients Served</p>
             </div>
             <div>
-              <p className="font-display text-[17px] font-bold text-ink">04</p>
-              <p className="text-[10.5px] font-medium text-muted">Flyers</p>
+              <p className="font-display text-[17px] font-bold text-ink">100%</p>
+              <p className="text-[10.5px] font-medium text-muted">In-House Team</p>
             </div>
             <div>
               <p className="font-display text-[17px] font-bold text-ink">₹25K+</p>
@@ -214,22 +214,22 @@ export function Hero({ onSelectItem }: HeroProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.32 }}
-              className="mt-14 grid max-w-[560px] grid-cols-3 gap-6 border-t border-ink/12 pt-7"
+              className="mt-14 grid max-w-[590px] grid-cols-3 gap-6 border-t border-ink/12 pt-7"
             >
               <div>
                 <p className="font-display text-[28px] font-semibold tracking-[-0.03em] text-ink">
-                  16
+                  50+
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Curated client video productions
+                  Clients served across brands &amp; retail
                 </p>
               </div>
               <div>
                 <p className="font-display text-[28px] font-semibold tracking-[-0.03em] text-ink">
-                  04
+                  100%
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Graphic design flyers &amp; posters
+                  In-house shoot, edit, ads &amp; SEO
                 </p>
               </div>
               <div>
@@ -237,7 +237,7 @@ export function Hero({ onSelectItem }: HeroProps) {
                   ₹25K+
                 </p>
                 <p className="mt-1 text-[12px] leading-snug text-muted">
-                  Monthly creative &amp; growth plans
+                  Monthly plans &amp; custom packages
                 </p>
               </div>
             </motion.div>

@@ -258,10 +258,10 @@ export const BRAND = {
       idealFor: "Growing retail stores, travel, real estate & service brands",
       scopePoints: [
         "Everything included in the ₹25,000 Basic Package",
+        "Brand model included for on-camera reels & shoots",
         "Meta Ads & Instagram promotions setup and management",
         "Lead generation funnels & local/national audience targeting",
         "Dedicated advertising campaigns & creative hook testing",
-        "Social media management & ongoing performance tuning",
       ],
       ctaLabel: "Choose Growth — ₹60K",
     },
@@ -276,9 +276,9 @@ export const BRAND = {
       idealFor: "Established brands & ambitious launches scaling fast",
       scopePoints: [
         "Everything included in the ₹60,000 Growth Package",
+        "Dedicated brand models for flagship shoots & campaigns",
         "SEO (Search Engine Optimization) & organic visibility strategy",
-        "Complete digital marketing & multi-channel campaign planning",
-        "High-craft motion graphics, 3D brand reels & logo reveals",
+        "Complete digital marketing & 3D motion graphics reels",
         "Priority turnaround, full-funnel reporting & growth scaling",
       ],
       ctaLabel: "Choose Premium — ₹1L",
@@ -310,6 +310,14 @@ export const BRAND = {
       defaultIncludedIn: ["basic", "growth", "premium"],
     },
     {
+      id: "brand-model",
+      label: "Brand Model (On-Camera Shoot)",
+      shortDesc: "Professional model for reels, outfits, product & brand shoots",
+      group: "Production",
+      indicativePrice: 8000,
+      defaultIncludedIn: ["growth", "premium"],
+    },
+    {
       id: "motion-graphics",
       label: "Motion Graphics & 3D Reels",
       shortDesc: "Animated typography, 3D brand films & logo reveals",
@@ -322,7 +330,7 @@ export const BRAND = {
       label: "Social Media Management",
       shortDesc: "Content calendar, grid styling & consistent publishing",
       group: "Growth",
-      indicativePrice: 10000,
+      indicativePrice: 8000,
       defaultIncludedIn: ["growth", "premium"],
     },
     {
@@ -330,7 +338,7 @@ export const BRAND = {
       label: "Meta Advertising & Lead Gen",
       shortDesc: "Paid Meta Ads, audience targeting & lead funnels",
       group: "Growth",
-      indicativePrice: 12000,
+      indicativePrice: 10000,
       defaultIncludedIn: ["growth", "premium"],
     },
     {
@@ -338,7 +346,7 @@ export const BRAND = {
       label: "Instagram Promotions",
       shortDesc: "Focused reel boosts & local offer promotions",
       group: "Growth",
-      indicativePrice: 6000,
+      indicativePrice: 5000,
       defaultIncludedIn: ["growth", "premium"],
     },
     {
@@ -346,7 +354,7 @@ export const BRAND = {
       label: "Advertising Campaigns",
       shortDesc: "Concept, scripting & multi-asset launch execution",
       group: "Strategy",
-      indicativePrice: 7000,
+      indicativePrice: 4000,
       defaultIncludedIn: ["growth", "premium"],
     },
     {
